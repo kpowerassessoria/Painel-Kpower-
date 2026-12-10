@@ -1,1 +1,1 @@
-{"$schema":"https://openapi.vercel.sh/vercel.json","buildCommand":"node build.js","framework":null,"outputDirectory":"."}
+{"$schema":"https://openapi.vercel.sh/vercel.json","buildCommand":"node build.js && npm run build","framework":null,"outputDirectory":"dist"}

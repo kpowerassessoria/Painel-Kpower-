@@ -1,0 +1,354 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&display=swap');
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --text-4xl: 36px;
+  --text-4xl--line-height: 40px;
+  --text-5xl: 48px;
+  --text-5xl--line-height: 52px;
+  --font-display: "Archivo", system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  /* KPower identity: black, white, amber/gold #D99C27. Fixed in both
+     system modes — the brand is a dark panel. */
+  --bg: #0a0a0a;
+  --surface: #141414;
+  --surface-2: #1c1c1c;
+  --text: #ffffff;
+  --dim: #a1a1aa;
+  --border: #2a2a2a;
+  --accent: #d99c27;
+  --on-accent: #0a0a0a;
+  --good: #4ade80;
+  --bad: #f87171;
+  --info: #60a5fa;
+  --radius: 12px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface-2);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: dark;
+    --bg: #0a0a0a;
+    --surface: #141414;
+    --surface-2: #1c1c1c;
+    --text: #ffffff;
+    --dim: #a1a1aa;
+    --border: #2a2a2a;
+    --accent: #d99c27;
+    --on-accent: #0a0a0a;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+input,
+select,
+textarea {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+  font-size: 14px;
+  width: 100%;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+  border-color: var(--accent);
+}
+
+label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-bottom: 0.35rem;
+}
+
+/* Permanent KPower amber shadow behind EVERY card in the panel (user
+   request: the yellow shading is always on, not only on hover). */
+.card-glow {
+  box-shadow:
+    0 0 0 1px rgba(217, 156, 39, 0.35),
+    0 0 22px rgba(217, 156, 39, 0.3),
+    0 10px 24px rgba(217, 156, 39, 0.16);
+}
+
+/* Client health shading (Clientes tab): each client card glows in the
+   colour of its health instead of the KPower amber — bom = green,
+   observação = amber/yellow, ruim = red, modificação recente = blue.
+   Same shadow shape as .card-glow, recoloured per health. */
+.health-glow-bom {
+  box-shadow:
+    0 0 0 1px rgba(74, 222, 128, 0.45),
+    0 0 22px rgba(74, 222, 128, 0.3),
+    0 10px 24px rgba(74, 222, 128, 0.16);
+}
+.health-glow-observacao {
+  box-shadow:
+    0 0 0 1px rgba(217, 156, 39, 0.45),
+    0 0 22px rgba(217, 156, 39, 0.3),
+    0 10px 24px rgba(217, 156, 39, 0.16);
+}
+.health-glow-ruim {
+  box-shadow:
+    0 0 0 1px rgba(248, 113, 113, 0.45),
+    0 0 22px rgba(248, 113, 113, 0.3),
+    0 10px 24px rgba(248, 113, 113, 0.16);
+}
+.health-glow-modificacao {
+  box-shadow:
+    0 0 0 1px rgba(96, 165, 250, 0.45),
+    0 0 22px rgba(96, 165, 250, 0.3),
+    0 10px 24px rgba(96, 165, 250, 0.16);
+}
+
+/* Recarga temperature (aba Recarga): a cor segue quantos dias faltam
+   pra última recarga do cliente acabar, pelo uso diário dele —
+   10+ dias = verde, 7–9 = azul, 5–6 = laranja, 4 ou menos = vermelho.
+   Mesmo formato de sombra do .card-glow, recoloured per temperature. */
+.recharge-glow-verde {
+  box-shadow:
+    0 0 0 1px rgba(74, 222, 128, 0.45),
+    0 0 22px rgba(74, 222, 128, 0.3),
+    0 10px 24px rgba(74, 222, 128, 0.16);
+}
+.recharge-glow-azul {
+  box-shadow:
+    0 0 0 1px rgba(96, 165, 250, 0.45),
+    0 0 22px rgba(96, 165, 250, 0.3),
+    0 10px 24px rgba(96, 165, 250, 0.16);
+}
+.recharge-glow-laranja {
+  box-shadow:
+    0 0 0 1px rgba(251, 146, 60, 0.45),
+    0 0 22px rgba(251, 146, 60, 0.3),
+    0 10px 24px rgba(251, 146, 60, 0.16);
+}
+.recharge-glow-vermelho {
+  box-shadow:
+    0 0 0 1px rgba(248, 113, 113, 0.45),
+    0 0 22px rgba(248, 113, 113, 0.3),
+    0 10px 24px rgba(248, 113, 113, 0.16);
+}
+
+/* Team member cards (Equipe tab): Kayky's card glows blue and Eduardo's
+   glows green (user request), same shadow shape as .card-glow. */
+.team-glow-azul {
+  box-shadow:
+    0 0 0 1px rgba(96, 165, 250, 0.45),
+    0 0 22px rgba(96, 165, 250, 0.3),
+    0 10px 24px rgba(96, 165, 250, 0.16);
+}
+.team-glow-verde {
+  box-shadow:
+    0 0 0 1px rgba(74, 222, 128, 0.45),
+    0 0 22px rgba(74, 222, 128, 0.3),
+    0 10px 24px rgba(74, 222, 128, 0.16);
+}
+
+/* Task cards (Dashboard "Tarefas pendentes" and Kanban) carry the same
+   permanent amber shadow; hovering or pressing intensifies it. */
+.task-glow {
+  box-shadow:
+    0 0 0 1px rgba(217, 156, 39, 0.35),
+    0 0 22px rgba(217, 156, 39, 0.3),
+    0 10px 24px rgba(217, 156, 39, 0.16);
+  transition:
+    box-shadow 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.15s ease;
+}
+.task-glow:hover,
+.task-glow:focus-within {
+  border-color: var(--accent);
+  box-shadow:
+    0 0 0 1px var(--accent),
+    0 0 18px rgba(217, 156, 39, 0.45),
+    0 6px 16px rgba(217, 156, 39, 0.22);
+}
+.task-glow:active {
+  transform: translateY(1px);
+  box-shadow:
+    0 0 0 1px var(--accent),
+    0 0 26px rgba(217, 156, 39, 0.6),
+    0 2px 8px rgba(217, 156, 39, 0.3);
+}
+@media (prefers-reduced-motion: reduce) {
+  .task-glow {
+    transition: none;
+  }
+  .task-glow:active {
+    transform: none;
+  }
+}
+
+/* Animação de ampliação dos cards (pedido do usuário): TODOS os cards
+   individuais do painel — Dashboard (boards e tarefas), Prospecção,
+   Entrada de Cliente, Contratos, Clientes, Orçamento, Kanban (colunas
+   e tarefas) e Equipe — sobem E ampliam bastante ao passar o mouse por
+   cima: o card cresce em escala (zoom de 1.06) e sobe 10px, bem mais
+   visível que a subidinha simples de antes. Vale só para o card
+   individual sob o mouse, nunca para a aba/seção inteira. No hover o
+   card ganha position relative + z-index alto pra ampliar por cima
+   dos vizinhos sem ser cortado pelo card ao lado. Só em aparelho com
+   mouse de verdade (hover + ponteiro fino), pra no celular o toque
+   não deixar o card "grudado" ampliado. */
+.card-lift {
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .card-lift:hover {
+    position: relative;
+    z-index: 20;
+    transform: translateY(-10px) scale(1.06);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-lift {
+    transition: none;
+  }
+  .card-lift:hover {
+    transform: none;
+  }
+}
+
+/* Animação da logo da KPower (pedido do usuário): a mesma ampliação dos
+   cards (.card-lift) aplicada à logo no topo do painel — ao passar o
+   mouse, a logo sobe 10px e amplia com zoom de 1.06, por cima do que
+   estiver ao redor. Vale para a logo do menu lateral (desktop) e da
+   barra superior (celular). Só em aparelho com mouse de verdade. */
+.logo-lift {
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .logo-lift:hover {
+    position: relative;
+    z-index: 20;
+    transform: translateY(-10px) scale(1.06);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-lift {
+    transition: none;
+  }
+  .logo-lift:hover {
+    transform: none;
+  }
+}
+
+/* Animação das abinhas do menu lateral (pedido do usuário): ao passar o
+   mouse, a aba GIRA PARA FRENTE, na horizontal — o ícone dá uma volta
+   completa de 360° em torno do eixo horizontal (rotateX, como uma
+   cambalhota para frente) e a aba inteira faz um balancinho inclinando
+   para frente e para trás no mesmo eixo, com o destaque arredondado
+   atrás entrando já inclinado para frente. O giro é LENTO de propósito
+   (0,95s). Nada sobe nem desliza e nada gira de lado no plano da tela.
+   Vale para todas as abas (Dashboard, Prospecção, Entrada de Cliente,
+   Contratos, Clientes, Orçamento, Kanban, Logs, Equipe). A aba ativa
+   mantém o fundo âmbar sólido, sem animação. */
+@keyframes nav-tab-rock {
+  0% {
+    transform: perspective(500px) rotateX(0deg);
+  }
+  30% {
+    transform: perspective(500px) rotateX(-10deg);
+  }
+  65% {
+    transform: perspective(500px) rotateX(6deg);
+  }
+  100% {
+    transform: perspective(500px) rotateX(0deg);
+  }
+}
+.nav-tab {
+  position: relative;
+  isolation: isolate;
+  transform-origin: center;
+  transition: color 0.18s ease;
+}
+.nav-tab:not([aria-current="page"]):hover,
+.nav-tab:not([aria-current="page"]):focus-visible {
+  animation: nav-tab-rock 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-tab::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 0.5rem;
+  background: var(--surface-2);
+  opacity: 0;
+  transform: perspective(500px) rotateX(12deg) scale(0.94);
+  transition:
+    opacity 0.18s ease,
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-tab[aria-current="page"]::before {
+  display: none;
+}
+.nav-tab:not([aria-current="page"]):hover::before,
+.nav-tab:not([aria-current="page"]):focus-visible::before {
+  opacity: 1;
+  transform: perspective(500px) rotateX(4deg) scale(1);
+}
+.nav-tab-icon {
+  display: inline-flex;
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-tab:not([aria-current="page"]):hover .nav-tab-icon,
+.nav-tab:not([aria-current="page"]):focus-visible .nav-tab-icon {
+  transform: perspective(400px) rotateX(360deg) scale(1.12);
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-tab,
+  .nav-tab::before,
+  .nav-tab-icon {
+    transition: none;
+  }
+  .nav-tab:not([aria-current="page"]):hover,
+  .nav-tab:not([aria-current="page"]):focus-visible {
+    animation: none;
+  }
+}
+
+/* Phone tap targets: at least 32px tall. */
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2rem;
+  }
+}
